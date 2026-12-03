@@ -1,0 +1,6 @@
+# Temporäre Datenbankdateien
+*.db-journal
+
+# Windows-Systemdateien
+Thumbs.db
+desktop.ini
