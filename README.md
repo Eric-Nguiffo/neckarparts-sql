@@ -6,6 +6,7 @@ Ziel ist es, die Lieferqualität der Lieferanten zu bewerten bzw. zu messen.
 - SQLite 
 - DB Browser 
 - Git
+- VS Code
 ## Fragestellungen
 - Welcher Lieferant hat die meisten Reklamationen
 - Welche sind die Top 5 Lieferanten im Hinblick auf die Pünktlichkeit?  
