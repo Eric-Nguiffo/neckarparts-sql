@@ -37,3 +37,9 @@ FROM teile;
 -- Achtung: Ganzzahl-Division schneidet ab (10 / 50 = 0, 60 / 50 = 1)
 SELECT bestell_id, menge, menge / 50 AS kartons
 FROM bestellungen;
+-- T3b: Kartons exakt und logistisch aufgerundet (50 Stk. pro Karton)
+SELECT bestell_id,
+       menge,
+       menge / 50        AS kartons_exakt,
+       (menge + 49) / 50 AS kartons_benoetigt
+FROM bestellungen;
