@@ -40,6 +40,6 @@ FROM bestellungen;
 -- T3b: Kartons exakt und logistisch aufgerundet (50 Stk. pro Karton)
 SELECT bestell_id,
        menge,
-       menge / 50        AS kartons_exakt,
+       menge / 50.0        AS kartons_exakt,
        (menge + 49) / 50 AS kartons_benoetigt
 FROM bestellungen;
