@@ -43,3 +43,52 @@ SELECT bestell_id,
        menge / 50.0        AS kartons_exakt,
        (menge + 49) / 50 AS kartons_benoetigt
 FROM bestellungen;
+
+
+-- =========================================
+-- Woche 3, Tag 2: WHERE, AND, OR, IN, BETWEEN
+-- =========================================
+
+-- W1: Alle Bestellungen für das Werk Stuttgart (481 Zeilen)
+SELECT bestell_id, teil_nr, menge, werk
+FROM bestellungen
+WHERE werk = 'Stuttgart';
+
+-- W2: Welche Teile kosten mehr als 50 EUR? (21 Zeilen)
+SELECT teil_nr, bezeichnung, preis_eur
+FROM teile
+WHERE preis_eur > 50;
+
+-- W3: Alle Lieferungen mit Reklamation (65 Zeilen)
+-- reklamation ist ein Kennzeichen: 1 = Reklamation, 0 = keine
+SELECT liefer_id, reklamation, reklamationsgrund
+FROM lieferungen
+WHERE reklamation = 1;
+
+-- W4: Bestellungen für Heilbronn ab 500 Stück (55 Zeilen)
+SELECT bestell_id, menge, werk
+FROM bestellungen
+WHERE werk = 'Heilbronn' AND menge >= 500;
+
+-- W5: Lieferanten aus Polen oder Tschechien (4 Zeilen)
+SELECT lieferant_id, land
+FROM lieferanten
+WHERE land IN ('Polen', 'Tschechien');
+
+-- W6: Bestellungen im März 2026 (119 Zeilen)
+SELECT bestell_id, bestelldatum
+FROM bestellungen
+WHERE bestelldatum BETWEEN '2026-03-01' AND '2026-03-31';
+
+-- W7: Plausibilitätscheck – Lieferungen mit Menge 0 oder weniger (1 Zeile)
+-- Befund: Lieferung 902 hat gelieferte_menge = -200
+-- Mögliche Ursache: Erfassungsfehler (Vorzeichen) oder falsch gebuchte Retoure
+SELECT liefer_id, gelieferte_menge
+FROM lieferungen
+WHERE gelieferte_menge <= 0;
+
+-- W8: Teile der Warengruppen Elektronik oder Guss über 50 EUR (17 Zeilen)
+-- IN fasst beide Warengruppen zusammen -> keine Klammer-Falle mit AND/OR
+SELECT bezeichnung, warengruppe, preis_eur
+FROM teile
+WHERE warengruppe IN ('Elektronik', 'Guss') AND preis_eur > 50;
