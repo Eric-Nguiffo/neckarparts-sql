@@ -93,3 +93,49 @@ WHERE gelieferte_menge <= 0;
 SELECT bezeichnung, warengruppe, preis_eur
 FROM teile
 WHERE warengruppe IN ('Elektronik', 'Guss') AND preis_eur > 50;
+
+-- =========================================
+-- Woche 3, Tag 3: ORDER BY, LIMIT
+-- =========================================
+
+-- O1: Die 10 teuersten Teile
+SELECT teil_nr, bezeichnung, preis_eur
+FROM teile
+ORDER BY preis_eur DESC
+LIMIT 10;
+
+-- O2: Die 5 größten Bestellungen für Stuttgart
+-- Tiebreaker: bei gleicher Menge die neueste Bestellung zuerst
+SELECT werk, menge, bestell_id, bestelldatum
+FROM bestellungen
+WHERE werk = 'Stuttgart'
+ORDER BY menge DESC, bestelldatum DESC
+LIMIT 5;
+
+-- O3: Alle Lieferanten alphabetisch
+SELECT lieferant_id, name, land
+FROM lieferanten
+ORDER BY name ASC;
+
+-- O4: Top 5 Teile nach Wert des Sicherheitsbestands
+-- ROUND(..., 2) beseitigt Floating-Point-Rundungsreste
+SELECT teil_nr, preis_eur, sicherheitsbestand,
+       ROUND(preis_eur * sicherheitsbestand, 2) AS wert_sb
+FROM teile
+ORDER BY wert_sb DESC
+LIMIT 5;
+
+-- O5: Die 3 Lieferanten mit der längsten Zusammenarbeit
+-- "am längsten" = frühestes Startjahr = ASC
+SELECT lieferant_id, name, seit_jahr
+FROM lieferanten
+ORDER BY seit_jahr ASC
+LIMIT 3;
+
+-- O6: Die 5 neuesten reklamierten Lieferungen
+-- "neueste" = spätestes Datum = DESC
+SELECT liefer_id, lieferdatum, reklamationsgrund
+FROM lieferungen
+WHERE reklamation = 1
+ORDER BY lieferdatum DESC
+LIMIT 5;
